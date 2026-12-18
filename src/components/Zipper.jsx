@@ -29,13 +29,13 @@ export function ZipStage({ photo, alt, openTo = 0.86 }) {
   }
   return (
     <div className="zipstage">
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="zipsvg">
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMin meet" className="zipsvg">
         <defs>
           <clipPath id="zipopen"><path d={`${L} C${CX + half * 0.5} ${y * 0.8} ${CX + half * 0.98} ${y * 0.45} ${CX + half} -4Z`} /></clipPath>
         </defs>
         <image href={shown.photo} x="0" y="0" width={W} height={H} preserveAspectRatio="xMidYMin slice" clipPath="url(#zipopen)"><title>{shown.alt}</title></image>
-        <path d={`M${CX} ${y} V${H + 4}`} stroke="#ffd43b" strokeWidth="26" />
-        <path d={`M${CX} ${y} V${H + 4}`} stroke="#10163f" strokeWidth="11" strokeDasharray="4.500 4.500" />
+        <path d={`M${CX} ${y} V${H + 900}`} stroke="#ffd43b" strokeWidth="26" />
+        <path d={`M${CX} ${y} V${H + 900}`} stroke="#10163f" strokeWidth="11" strokeDasharray="4.500 4.500" />
         {[L, R].map((d, i) => (
           <g key={i} fill="none"><path d={d} stroke="#ffd43b" strokeWidth="17" /><path d={d} stroke="#10163f" strokeWidth="7" strokeDasharray="4.500 4.500" transform={`translate(${i ? -7 : 7} 0)`} /></g>
         ))}
